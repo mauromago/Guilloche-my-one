@@ -199,27 +199,23 @@ def eval_pattern_value(func_name, u, harmonics, env_scale=1.0):
 def color_to_css_and_opacity(color_val):
     if isinstance(color_val, inkex.Color):
         try:
-            rgba = color_val.to_rgba()
-            vals = []
-            for ch in rgba[:3]:
-                v = int(round(ch * 255.0)) if isinstance(ch, float) and ch <= 1.0 else int(ch)
-                vals.append(max(0, min(255, v)))
-            opacity = 1.0
-            if len(rgba) > 3:
-                a = rgba[3]
-                opacity = float(a) if isinstance(a, float) and a <= 1.0 else float(a) / 255.0
-                opacity = max(0.0, min(1.0, opacity))
-            return f"#{vals[0]:02x}{vals[1]:02x}{vals[2]:02x}", opacity
+            # In Inkscape 1.4+/1.5 inkex.Color espone alpha/opacity o canali sRGB senza passare da to_rgba()
+            rgb = color_val.to_rgb() if hasattr(color_val, "to_rgb") else color_val
+            r = max(0, min(255, int(round(getattr(rgb, "red", 0)))))
+            g = max(0, min(255, int(round(getattr(rgb, "green", 0)))))
+            b = max(0, min(255, int(round(getattr(rgb, "blue", 0)))))
+
+            alpha = getattr(color_val, "alpha", None)
+            if alpha is None:
+                alpha = getattr(color_val, "opacity", 1.0)
+            opacity = max(0.0, min(1.0, float(alpha)))
+            return f"#{r:02x}{g:02x}{b:02x}", opacity
         except Exception:
             try:
-                rgb = color_val.to_rgb()
-                vals = [
-                    max(0, min(255, int(round(ch * 255.0)) if isinstance(ch, float) and ch <= 1.0 else int(ch)))
-                    for ch in rgb[:3]
-                ]
-                return f"#{vals[0]:02x}{vals[1]:02x}{vals[2]:02x}", 1.0
+                raw = int(color_val)
             except Exception:
                 return "#000000", 1.0
+            color_val = raw
 
     long_color = int(color_val)
     if long_color < 0:
