@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Guilloche My One</name>
+    <id>org.mauro.guilloche_my-one</id>
+    <param name="tab" type="notebook">
+        <page name="pattern" gui-text="Pattern">
+            <param name="pattern_func" type="optiongroup" appearance="minimal" gui-text="Function:">
+                <option value="line">Line</option>
+                <option value="sin">Sin</option>
+                <option value="cos">Cos</option>
+                <option value="env1">Env1</option>
+                <option value="env2">Env2</option>
+                <option value="env3">Env3</option>
+                <option value="env4">Env4</option>
+                <option value="env5">Env5</option>
+                <option value="env6">Env6</option>
+                <option value="env7">Env7</option>
+                <option value="env8">Env8</option>
+                <option value="env9">Env9</option>
+                <option value="env10">Env10</option>
+                <option value="env11">Env11</option>
+                <option value="env12">Env12</option>
+            </param>
+            <param name="frequency" type="int" min="1" max="500" gui-text="Frequency (number of waves):">40</param>
+            <param name="turns" type="int" min="1" max="20" gui-text="Number of turns (multiples of 360°):">1</param>
+            <param name="phase_deg" type="float" min="-360.0" max="360.0" precision="1" gui-text="Initial ray rotation (degrees, counterclockwise):">0.0</param>
+            <param name="margin_pct" type="float" min="0.0" max="100.0" precision="1" gui-text="Margin distance (%):">10.0</param>
+            <param name="nodes_per_wave" type="int" min="8" max="200" gui-text="Nodes per wave:">48</param>
+            <param name="warn_reentry" type="boolean" gui-text="Warn on multi-intersection">true</param>
+        </page>
+        <page name="harmonics" gui-text="Harmonics">
+            <param name="amp1" type="float" min="-10.0" max="10.0" precision="2" gui-text="Amplitude 1:">0.00</param>
+            <param name="phase1" type="float" min="-360.0" max="360.0" precision="1" gui-text="Phase 1 (deg):">0.0</param>
+            <param name="amp2" type="float" min="-10.0" max="10.0" precision="2" gui-text="Amplitude 2:">0.00</param>
+            <param name="phase2" type="float" min="-360.0" max="360.0" precision="1" gui-text="Phase 2 (deg):">0.0</param>
+            <param name="amp3" type="float" min="-10.0" max="10.0" precision="2" gui-text="Amplitude 3:">0.00</param>
+            <param name="phase3" type="float" min="-360.0" max="360.0" precision="1" gui-text="Phase 3 (deg):">0.0</param>
+            <param name="amp4" type="float" min="-10.0" max="10.0" precision="2" gui-text="Amplitude 4:">0.00</param>
+            <param name="phase4" type="float" min="-360.0" max="360.0" precision="1" gui-text="Phase 4 (deg):">0.0</param>
+            <param name="amp5" type="float" min="-10.0" max="10.0" precision="2" gui-text="Amplitude 5:">0.00</param>
+            <param name="phase5" type="float" min="-360.0" max="360.0" precision="1" gui-text="Phase 5 (deg):">0.0</param>
+        </page>
+        <page name="style" gui-text="Style &amp; Color">
+            <param name="stroke_color" type="color" gui-text="Stroke color:">-16777216</param>
+            <param name="stroke_width" type="float" min="0.05" max="20.0" precision="2" gui-text="Stroke width:">0.50</param>
+        </page>
+        
+    </param>
+    <effect>
+        <object-type>path</object-type>
+        <effects-menu>
+            <submenu name="Rendering"/>
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">guilloche_my-one.py</command>
+    </script>
+</inkscape-extension>
+
